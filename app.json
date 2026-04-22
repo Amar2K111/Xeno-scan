@@ -1,0 +1,133 @@
+{
+  "expo": {
+    "name": "Xeno Scan",
+    "slug": "treeidentifier",
+    "icon": "./assets/iconApp.png",
+    "version": "1.7.6",
+    "orientation": "portrait",
+    "scheme": "xenoscan",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff",
+      "dark": {
+        "image": "./assets/icondark.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#000000"
+      }
+    },
+    "ios": {
+      "usesAppleSignIn": true,
+      "supportsTablet": true,
+      "bundleIdentifier": "com.codinghub.treeidentifier",
+      "icon": "./assets/iconApp-adaptive-foreground.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "We use the camera to allow you to take a photo of a vehicle, so that our artificial intelligence can analyze it and identify its make, model and features.",
+        "NSPhotoLibraryUsageDescription": "We access your photo library to enable you to select an image of a vehicle to be analyzed by our artificial intelligence, which will identify its make, model and features."
+      }
+    },
+    "android": {
+      "icon": "./assets/iconApp-adaptive-foreground.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/iconApp-adaptive-foreground.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "com.android.vending.BILLING"
+      ],
+      "package": "com.codinghub.treeidentifier",
+      "versionCode": 38
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "image": "./assets/icondark.png",
+            "imageWidth": 140,
+            "resizeMode": "contain",
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          },
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Montserrat-Regular.ttf"
+          ],
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Montserrat",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/Montserrat-Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "./assets/fonts/Montserrat-Bold.ttf"
+            ]
+          }
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
+        }
+      ],
+      "expo-apple-authentication",
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "",
+          "enableGooglePay": false
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "02aab137-dac3-49c6-8a78-d0679af36917"
+      }
+    },
+    "owner": "codinghubstudio"
+  }
+}

@@ -1,0 +1,12 @@
+# https://supabase.com/docs/guides/functions
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.create-subscription-payment]
+verify_jwt = false
+
+[functions.create-customer-portal-session]
+verify_jwt = false
+
+[functions.sync-stripe-subscription]
+verify_jwt = false

@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "app/_layout.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts", 
+    "app/paywall.jsx", 
+    "provider/RevenueCatProvider.js"
+, "src/context/ThemeColorContext.js", "app/image.jsx", "app/image.jsx", "src/components/camera/HeaderCamera.jsx", "src/hooks/useDatabase.js"  ]
+}
