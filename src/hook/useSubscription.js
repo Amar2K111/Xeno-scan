@@ -133,6 +133,48 @@ export const useSubscription = () => {
         },
   };
 
+  useEffect(() => {
+    const yearlyPrice = plans.yearly?.price;
+    const monthlyPrice = plans.monthly?.price;
+    const hasYearlyPackage = !!yearlyPackage;
+    const hasMonthlyPackage = !!monthlyPackage;
+
+    if (loading) {
+      console.log("[Paywall/Prices] waiting for offerings...", {
+        loading,
+        offeringsCount: Array.isArray(offerings) ? offerings.length : 0,
+      });
+      return;
+    }
+
+    if (!hasYearlyPackage || !hasMonthlyPackage) {
+      console.log("[Paywall/Prices] package missing -> fallback may render", {
+        hasYearlyPackage,
+        hasMonthlyPackage,
+        availablePackageTypes: Array.isArray(offerings)
+          ? offerings.map((pkg) => pkg?.packageType)
+          : [],
+      });
+    }
+
+    if (!yearlyPrice || !monthlyPrice) {
+      console.log("[Paywall/Prices] empty price string -> fallback rendering", {
+        yearlyPrice: yearlyPrice ?? null,
+        monthlyPrice: monthlyPrice ?? null,
+        yearlyProductId: yearlyPackage?.product?.identifier ?? null,
+        monthlyProductId: monthlyPackage?.product?.identifier ?? null,
+      });
+      return;
+    }
+
+    console.log("[Paywall/Prices] prices ready", {
+      yearlyPrice,
+      monthlyPrice,
+      yearlyProductId: yearlyPackage?.product?.identifier ?? null,
+      monthlyProductId: monthlyPackage?.product?.identifier ?? null,
+    });
+  }, [loading, offerings, plans.yearly?.price, plans.monthly?.price, yearlyPackage, monthlyPackage]);
+
   // Monthly: always native IAP. Yearly: Stripe for all countries.
   const handlePurchase = async () => {
     console.log("[Paywall/Purchase] pressed", {

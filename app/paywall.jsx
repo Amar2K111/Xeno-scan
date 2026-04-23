@@ -4,11 +4,9 @@ import { useRouter } from 'expo-router';
 import {
   Animated,
   Easing,
-  Image,
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
   ActivityIndicator,
   ScrollView,
@@ -22,10 +20,6 @@ import { openPrivacyPolicy, openTermsOfUse } from "@/utils/functions";
 import { Platform } from "react-native";
 
 const { width, height } = Dimensions.get('window');
-/** Square box; `width - 32` matches `content` horizontal padding 16×2 */
-const PAYWALL_LOGO_BOX = Math.min(width - 32, Math.min(height * 0.26, 340));
-/** Visual scale only — does not add layout margin */
-const PAYWALL_LOGO_SCALE = 1.75;
 
 const CONFETTI_COUNT = 40;
 const SCREEN_FALL_HEIGHT = 1000;
@@ -100,6 +94,15 @@ export default function SubscriptionPage() {
     onPresentCode();
   };
 
+  const featureKeys = [
+    "paywall_feature1",
+    "paywall_feature2",
+    "paywall_feature3",
+    "paywall_feature4",
+    "paywall_feature5",
+    "paywall_feature6",
+  ];
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background, paddingTop: insets.top + 20 }]}>
       {/* Layer Confettis */}
@@ -141,15 +144,16 @@ export default function SubscriptionPage() {
 
           <Text style={[styles.topTitle, { color: colors.foreground }]}>{i18n.t("paywall_unlock_title")}</Text>
 
-          {/* Hero Section */}
-          <View style={styles.heroBlock}>
-            <View style={styles.heroImageWrap}>
-              <Image
-                source={require('@/assets/logo-paywall.png')}
-                style={styles.heroImage}
-                resizeMode="contain"
-              />
-            </View>
+          {/* Benefits Section */}
+          <View style={[styles.benefitsCard, { borderColor: colors.border, backgroundColor: isDark ? "#181820" : "#fafafa" }]}>
+            {featureKeys.map((featureKey) => (
+              <View key={featureKey} style={styles.benefitItem}>
+                <Ionicons name="checkmark-circle" size={20} color="#22c55e" />
+                <Text style={[styles.benefitText, { color: colors.foreground }]}>
+                  {i18n.t(featureKey)}
+                </Text>
+              </View>
+            ))}
           </View>
 
           {Platform.OS === "ios" &&
@@ -186,7 +190,7 @@ export default function SubscriptionPage() {
                     <Text style={[styles.planCardMonthly, { color: colors.foreground }]}>
                       {plans.yearly?.price
                         ? `${plans.yearly.price}/${i18n.t("paywall_year")}`
-                        : i18n.t("paywall_continue")}
+                        : "—"}
                     </Text>
                     <View style={styles.popularBadge}>
                       <Text style={styles.popularBadgeText}>{i18n.t("paywall_most_popular")}</Text>
@@ -210,7 +214,7 @@ export default function SubscriptionPage() {
                     <Text style={[styles.planCardMonthly, { color: colors.foreground }]}>
                       {plans.monthly?.price
                         ? `${plans.monthly.price}${i18n.t("paywall_per_month")}`
-                        : i18n.t("paywall_continue")}
+                        : "—"}
                     </Text>
                   </Pressable>
                 )}
@@ -262,19 +266,9 @@ const styles = StyleSheet.create({
   closeButton: { width: 34, height: 34, borderRadius: 17, backgroundColor: 'white', alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   restoreText: { textDecorationLine: 'underline', fontSize: 14 },
   topTitle: { marginTop: 8, textAlign: 'center', fontSize: 24, fontWeight: '800' },
-  heroBlock: { alignItems: 'center', marginTop: 4 },
-  heroImageWrap: {
-    width: PAYWALL_LOGO_BOX,
-    height: PAYWALL_LOGO_BOX,
-    alignSelf: 'center',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-    transform: [{ scale: PAYWALL_LOGO_SCALE }],
-  },
+  benefitsCard: { marginTop: 14, borderRadius: 16, borderWidth: 1, paddingVertical: 12, paddingHorizontal: 14, gap: 10 },
+  benefitItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  benefitText: { flex: 1, fontSize: 15, lineHeight: 22, fontWeight: '600' },
   mockupCloudyGradient: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 80 },
   promoContainer: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, padding: 8, height: 56 },
   promoInput: { flex: 1, borderRadius: 10, paddingHorizontal: 12, height: '100%', fontSize: 15 },
